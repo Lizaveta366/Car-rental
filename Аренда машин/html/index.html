@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarRent - Аренда автомобилей премиум-класса</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Модальные окна -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal success">
+            <button class="close-modal" onclick="closeModal('successModal')">×</button>
+            <div class="modal-icon">✅</div>
+            <h3 class="modal-title">Успешно!</h3>
+            <p class="modal-message" id="successMessage"></p>
+            <button class="modal-button" onclick="closeModal('successModal')">Продолжить</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="errorModal">
+        <div class="modal error">
+            <button class="close-modal" onclick="closeModal('errorModal')">×</button>
+            <div class="modal-icon">❌</div>
+            <h3 class="modal-title">Ошибка!</h3>
+            <p class="modal-message" id="errorMessage"></p>
+            <button class="modal-button" onclick="closeModal('errorModal')">Продолжить</button>
+        </div>
+    </div>
+
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">CAR<span style="color: white;">RENT</span></a>
+            <div class="nav-links">
+                <a href="#cars">Автопарк</a>
+                <a href="#rent">Аренда</a>
+                <a href="#advantages">Преимущества</a>
+                <a href="#contacts">Контакты</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>АРЕНДА ПРЕМИУМ АВТОМОБИЛЕЙ</h1>
+            <p>Элитные автомобили для вашего комфорта и стиля</p>
+            <a href="#cars" class="cta-button">Смотреть автопарк</a>
+        </div>
+    </section>
+
+    <section id="cars" class="container">
+        <h2 class="section-title">НАШ АВТОПАРК</h2>
+        <div class="cars-grid" id="carsList"></div>
+    </section>
+
+    <section id="advantages" class="advantages-section">
+        <div class="advantages-container">
+            <h2 class="section-title">НАШИ ПРЕИМУЩЕСТВА</h2>
+
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">🚗</div>
+                    <h3 class="advantage-title">Максимальный комфорт</h3>
+                    <ul class="advantage-list">
+                        <li><span class="list-icon">✓</span>Аренда без залога</li>
+                        <li><span class="list-icon">✓</span>Безлимитный пробег по Москве и области</li>
+                        <li><span class="list-icon">✓</span>Доставка авто в любое удобное место</li>
+                        <li><span class="list-icon">✓</span>Подача автомобиля в аэропорт</li>
+                    </ul>
+                </div>
+
+                <div class="advantage-card">
+                    <div class="advantage-icon">⚡</div>
+                    <h3 class="advantage-title">Гибкие условия</h3>
+                    <ul class="advantage-list">
+                        <li><span class="list-icon">✓</span>Продление аренды онлайн</li>
+                        <li><span class="list-icon">✓</span>Дополнительный водитель бесплатно</li>
+                        <li><span class="list-icon">✓</span>Авто с водителем</li>
+                        <li><span class="list-icon">✓</span>Видеорегистратор и детское кресло</li>
+                    </ul>
+                </div>
+
+                <div class="advantage-card">
+                    <div class="advantage-icon">🏢</div>
+                    <h3 class="advantage-title">Для бизнеса</h3>
+                    <ul class="advantage-list">
+                        <li><span class="list-icon">✓</span>Работаем с ИП и ООО</li>
+                        <li><span class="list-icon">✓</span>Полный пакет документов</li>
+                        <li><span class="list-icon">✓</span>Безналичный расчет</li>
+                        <li><span class="list-icon">✓</span>Специальные условия для компаний</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="discount-section">
+                <h3 class="discount-title">🎉 Выгодная система скидок</h3>
+                <div class="discount-grid">
+                    <div class="discount-card">
+                        <div class="discount-value">5%</div>
+                        <div class="discount-condition">При бронировании от 10 суток</div>
+                    </div>
+                    <div class="discount-card">
+                        <div class="discount-value">15%</div>
+                        <div class="discount-condition">При аренде от 15 суток</div>
+                    </div>
+                    <div class="discount-card">
+                        <div class="discount-value">30%</div>
+                        <div class="discount-condition">При аренде от 30 суток</div>
+                    </div>
+                </div>
+
+                <div class="accumulative-discounts">
+                    <h4 style="color: #ffd700; margin-bottom: 20px;">Накопительные скидки</h4>
+                    <div class="discount-grid">
+                        <div class="discount-card">
+                            <div class="discount-value">5%</div>
+                            <div class="discount-condition">При общей сумме аренды от 50 000₽</div>
+                        </div>
+                        <div class="discount-card">
+                            <div class="discount-value">10%</div>
+                            <div class="discount-condition">При общей сумме аренды от 500 000₽</div>
+                        </div>
+                        <div class="discount-card">
+                            <div class="discount-value">15%</div>
+                            <div class="discount-condition">При общей сумме аренды от 1 000 000₽</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rent" class="container">
+        <h2 class="section-title">АРЕНДОВАТЬ АВТОМОБИЛЬ</h2>
+        <div class="form-section">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" id="userName" placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label>Начальный баланс</label>
+                    <input type="number" id="initialBalance" value="5000" placeholder="Сумма в рублях">
+                </div>
+            </div>
+            <button class="cta-button" onclick="createUser()" style="width: 100%">Создать профиль</button>
+        </div>
+
+        <div class="form-section">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Выберите автомобиль</label>
+                    <select id="carSelect">
+                        <option value="">Выберите автомобиль</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Длительность аренды (минут)</label>
+                    <input type="number" id="duration" value="120" placeholder="В минутах">
+                </div>
+                <div class="form-group">
+                    <label>Планируемое расстояние (км)</label>
+                    <input type="number" id="distance" value="100" placeholder="В километрах">
+                </div>
+            </div>
+            <button class="cta-button" onclick="rentCar()" style="width: 100%">Арендовать автомобиль</button>
+        </div>
+
+        <div class="user-panel" id="userPanel" style="display: none;">
+            <h3 class="user-panel-title">ВАШ ПРОФИЛЬ</h3>
+            <div id="userInfo"></div>
+            <div class="user-stats" id="userStats"></div>
+            <div class="user-actions">
+                <button class="rent-button" onclick="endRental()">Завершить аренду</button>
+                <button class="rent-button" onclick="addBalance(1000)">Пополнить баланс</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="container">
+        <h2 class="section-title">ПОЧЕМУ МЫ?</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🚗</div>
+                <h3>Широкий выбор</h3>
+                <p>Автомобили премиум-класса от ведущих мировых производителей</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Быстрое оформление</h3>
+                <p>Процесс аренды занимает не более 15 минут</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Полная страховка</h3>
+                <p>Все автомобили застрахованы по программе КАСКО</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📞</div>
+                <h3>Круглосуточная поддержка</h3>
+                <p>Наша служба поддержки работает 24/7</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="contacts-section">
+        <div class="contacts-container">
+            <div class="contacts-header">
+                <h2>КОНТАКТЫ</h2>
+            </div>
+            <div class="contacts-grid">
+                <div class="contact-column">
+                    <div class="contact-item">
+                        <div class="contact-label">ТЕЛЕФОНЫ</div>
+                        <div class="phone-number">
+                            <span class="phone-icon">📞</span>
+                            <div>
+                                <div class="contact-value">+7 (980) 123-00-12</div>
+                            </div>
+                        </div>
+                        <div class="phone-number">
+                            <span class="phone-icon">📞</span>
+                            <div>
+                                <div class="contact-value">+7 (800) 700-57-30</div>
+                                <div class="contact-subvalue">Бесплатный по России</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-column">
+                    <div class="contact-item">
+                        <div class="contact-label">АДРЕС</div>
+                        <div class="contact-value">
+                            <span class="address-icon">📍</span>
+                            г. Москва
+                        </div>
+                        <div class="contact-subvalue">Сытинский переулок, 3с5, Москва, 123104</div>
+                    </div>
+                </div>
+
+                <div class="contact-column">
+                    <div class="contact-item">
+                        <div class="contact-label">ВРЕМЯ РАБОТЫ</div>
+                        <div class="work-hours">
+                            <div class="work-hours-row">
+                                <span class="work-days">Пн-Пт</span>
+                                <span class="work-time">10:00 - 21:00</span>
+                            </div>
+                            <div class="work-hours-row">
+                                <span class="work-days">Сб-Вс</span>
+                                <span class="work-time">10:00 - 20:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-column map-column">
+                    <div class="map-container">
+                        <img src="https://avatars.mds.yandex.net/get-altay/5484729/2a0000017c3b4c8d5f2c1a4d7c5d5e5b5f5a/XXL_height" alt="Карта расположения CarRent" class="map-image">
+                        <div class="map-overlay">
+                            <div class="map-icon">🗺️</div>
+                            <div class="map-text">
+                                <p><strong>Мы находимся в центре Москвы</strong></p>
+                                <p class="map-address">Сытинский переулок, 3с5, Москва, 123104</p>
+                                <a href="https://yandex.ru/maps/org/carrent/1124717534/?ll=37.565145%2C55.742044&z=17"
+                                   target="_blank"
+                                   class="map-link">
+                                    Открыть в Яндекс Картах
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">CAR<span style="color: white;">RENT</span></div>
+            <p class="footer-description">Аренда премиальных автомобилей в Москве</p>
+            <p class="footer-copyright">© 2025 CarRent. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/car-classes.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
